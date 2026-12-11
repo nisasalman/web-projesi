@@ -174,3 +174,71 @@ Genel Değerlendirme
 Bu süreçte Harçlığım web projesini oluştururken HTML, CSS ve JavaScript’i birlikte kullanmayı; arayüz tasarlamayı, gelir-gider hesaplamalarını ve LocalStorage ile veri saklama mantığını öğrenmeye başladım.
 
 AI’dan yalnızca kod almak yerine, önerilen kodların ne işe yaradığını anlamaya ve uygulama üzerinde test etmeye çalıştım.
+
+---
+
+Tarih: 11.12.2026
+
+Amaç: VS Code ve Git ile GitHub bağlantısını kontrol edip güncel kodla çalışmak.
+
+AI'ya Sorduğum: "Hocanın istediği GitHub adımlarını bana sırayla yaptır."
+
+AI Önerisi: Git ayarlarının kontrol edilmesi ve push hatasından sonra GitHub'daki güncel sürümün temel alınması önerildi.
+
+AI Önerisiyle İncelediğim Komutlar:
+
+- git config ile kullanıcı bilgilerinin ayarlanması.
+- git remote -v ile bağlı reponun kontrol edilmesi.
+- git fetch ve git log ile GitHub geçmişinin incelenmesi.
+- git clone ile güncel projenin indirilmesi.
+
+Benim Eylemim: Komutları çalıştırdım, hata ve çıktıların fotoğraflarını AI ile paylaştım.
+
+Ne Öğrendim: GitHub'da bilgisayarımda olmayan değişiklikler varsa push reddedilebiliyor.
+
+Kontrol Yöntemi: Terminal çıktılarını ve GitHub'daki dosyaları karşılaştırmak.
+
+---
+
+Tarih: 11.12.2026
+
+Amaç: Yeni özellikleri Issue olarak planlamak ve arama özelliği eklemek.
+
+AI'ya Sorduğum: Issue'ları ve arama özelliğini nasıl yapacağım.
+
+AI Önerisi: Etiketli Issue'lar açılması ve aramanın feature/arama branch'inde geliştirilmesi önerildi. Kodu AI yazdı.
+
+AI Önerisiyle İncelediğim Kodlar:
+
+- input olayı ile yazarken listenin güncellenmesi.
+- includes() ile açıklamada arama yapılması.
+- toLocaleLowerCase('tr') ile Türkçe harflerin küçültülmesi.
+
+Benim Eylemim: Issue'ları açıp etiketledim, AI'nın verdiği kodu uyguladım, branch'i push edip Pull Request ile main'e birleştirdim.
+
+Ne Öğrendim: Her özellik ayrı branch'te geliştirilip Pull Request ile ana koda eklenebiliyor.
+
+Kontrol Yöntemi: Birkaç işlem ekleyip açıklamaya göre aramak.
+
+---
+
+Tarih: 11.12.2026
+
+Amaç: Filtreleme, sıralama, düzenleme ve silme onayı eklemek.
+
+AI'ya Sorduğum: İkinci branch'teki özellikleri nasıl ekleyeceğim.
+
+AI Önerisi: Özelliklerin feature/siralama-duzenleme branch'inde geliştirilmesi önerildi. Kodu AI yazdı.
+
+AI Önerisiyle İncelediğim Kodlar:
+
+- filter seçimi ile gelir ve giderlerin ayrılması.
+- sort() ile tutara göre sıralama.
+- prompt() ile işlem düzenleme.
+- confirm() ile silmeden önce onay alma.
+
+Benim Eylemim: Kodu uyguladım, push edip Pull Request ile birleştirdim, ilgili Issue'ları kapattım.
+
+Ne Öğrendim: Issue, branch ve Pull Request ile yapılan işler takip edilebiliyor.
+
+Kontrol Yöntemi: İşlem ekleyip filtreleme, sıralama, düzenleme ve silmeyi denemek.
