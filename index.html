@@ -10,13 +10,14 @@
 <div><label>İşlem Türü</label><select id="type"><option value="income">Gelir</option><option value="expense">Gider</option></select></div>
 <div><label>Açıklama</label><input id="desc" placeholder="Örn: Burs, yemek, ulaşım" required></div>
 <div><label>Tutar (TL)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="Örn: 500" required></div><button>İşlem Ekle</button></form></section>
-<section class="panel"><h2>İşlemlerim</h2><ul id="items"></ul><div id="empty" class="empty">Henüz işlem eklenmedi.</div></section></main>
+<section class="panel"><h2>İşlemlerim</h2><input id="search" placeholder="İşlemlerde ara..."><ul id="items"></ul><div id="empty" class="empty">Henüz işlem eklenmedi.</div></section></main>
 <script>
 let data=JSON.parse(localStorage.getItem('harcligimIslemler')||'[]');
 const fmt=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(n);
 function save(){localStorage.setItem('harcligimIslemler',JSON.stringify(data))}
-function draw(){let inc=0,exp=0;const ul=document.getElementById('items');ul.innerHTML='';
-data.forEach((x,i)=>{x.type==='income'?inc+=x.amount:exp+=x.amount;let li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=x.desc+' · '+(x.type==='income'?'Gelir':'Gider');b.className=x.type;b.textContent=(x.type==='income'?'+':'−')+fmt(x.amount);let d=document.createElement('button');d.className='delete';d.textContent='Sil';d.onclick=()=>{data.splice(i,1);save();draw()};b.appendChild(d);li.append(a,b);ul.appendChild(li)});
-document.getElementById('income').textContent=fmt(inc);document.getElementById('expense').textContent=fmt(exp);document.getElementById('balance').textContent=fmt(inc-exp);document.getElementById('empty').style.display=data.length?'none':'block'}
+function draw(){let inc=0,exp=0;const ul=document.getElementById('items');ul.innerHTML='';const q=document.getElementById('search').value.toLocaleLowerCase('tr');
+data.forEach((x,i)=>{x.type==='income'?inc+=x.amount:exp+=x.amount;if(!x.desc.toLocaleLowerCase('tr').includes(q))return;let li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=x.desc+' · '+(x.type==='income'?'Gelir':'Gider');b.className=x.type;b.textContent=(x.type==='income'?'+':'−')+fmt(x.amount);let d=document.createElement('button');d.className='delete';d.textContent='Sil';d.onclick=()=>{data.splice(i,1);save();draw()};b.appendChild(d);li.append(a,b);ul.appendChild(li)});
+document.getElementById('income').textContent=fmt(inc);document.getElementById('expense').textContent=fmt(exp);document.getElementById('balance').textContent=fmt(inc-exp);document.getElementById('empty').style.display=ul.children.length?'none':'block';document.getElementById('empty').textContent=data.length?'Eşleşen işlem yok.':'Henüz işlem eklenmedi.'}
+document.getElementById('search').addEventListener('input',draw);
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();let desc=document.getElementById('desc').value.trim(),amount=Number(document.getElementById('amount').value);if(!desc||!Number.isFinite(amount)||amount<=0){alert('Açıklama ve sıfırdan büyük tutar gir.');return}data.push({type:document.getElementById('type').value,desc,amount});save();draw();e.target.reset()});draw();
 </script></body></html>
