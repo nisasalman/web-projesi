@@ -242,3 +242,48 @@ Benim Eylemim: Kodu uyguladım, push edip Pull Request ile birleştirdim, ilgili
 Ne Öğrendim: Issue, branch ve Pull Request ile yapılan işler takip edilebiliyor.
 
 Kontrol Yöntemi: İşlem ekleyip filtreleme, sıralama, düzenleme ve silmeyi denemek.
+---
+
+Tarih: 17.12.2026
+
+Amaç: Projeye içerikleri yönetebileceğim bir yönetim paneli (Admin Panel) eklemek.
+
+AI'ya Sorduğum: "Web projeme CRUD işlemleri yapılabilen, dashboard'lu bir yönetim paneli ekle ve adım adım yaptır."
+
+AI Önerisi: Ayrı bir admin.html sayfası yapılması, ana site ile aynı localStorage verisinin kullanılması ve işlerin Issue ile feature/admin-panel branch'inde yürütülmesi önerildi. Kodu AI yazdı.
+
+AI Önerisiyle İncelediğim Kodlar:
+
+- Kayıtlara benzersiz id, kategori, tarih ve not alanlarının eklenmesi.
+- Sol menü ile Dashboard, Kayıtlar ve Yeni Kayıt bölümleri arasında geçiş.
+- Toplam kayıt, gelir, gider ve kalan bütçe kartlarının dinamik hesaplanması.
+- Formda zorunlu alan kontrolü.
+- Tabloda arama, düzenle ve sil butonları.
+- confirm() ile silmeden önce onay alınması.
+- localStorage ile verilerin saklanması.
+
+Benim Eylemim: Dört Issue açıp etiketledim, branch oluşturdum, admin.html dosyasını ekledim, index.html'i panele uyumlu hale getirdim, deneyip push ettim ve Pull Request ile main'e birleştirdim.
+
+Ne Öğrendim: Aynı localStorage verisini iki ayrı sayfanın kullanabildiğini, panelde yapılan değişikliklerin ana siteye yansıdığını öğrendim. Her kayıt için benzersiz id gerektiğini ve eski kayıtlara yeni alan eklerken dikkat edilmesi gerektiğini gördüm.
+
+Kontrol Yöntemi: Panelden kayıt ekleyip düzenleyip silmek, arama yapmak ve ana siteyi açıp değişikliklerin görünüp görünmediğine bakmak.
+
+---
+
+Tarih: 17.12.2026
+
+Amaç: Ana siteden yönetim paneline geçişi kolaylaştırmak.
+
+AI'ya Sorduğum: "Ana siteye yönetim paneli bağlantısı ekleyelim."
+
+AI Önerisi: Ana sitenin başlığına admin.html sayfasına giden bir buton eklenmesi önerildi.
+
+AI Önerisiyle İncelediğim Kodlar:
+
+- index.html başlığına a etiketiyle Yönetim Paneli bağlantısı eklenmesi.
+
+Benim Eylemim: Kodu uyguladım ve ana siteden panele, panelden ana siteye geçişi denedim.
+
+Ne Öğrendim: Birden fazla sayfalı bir sitede sayfalar arası bağlantıların kullanıcı için önemli olduğunu öğrendim.
+
+Kontrol Yöntemi: Butona tıklayıp panelin açıldığını, Ana Siteye Dön butonuyla geri dönülebildiğini görmek.
