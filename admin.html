@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harçlığım | Yönetim Paneli</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5fb;color:#25283a;display:flex;min-height:100vh}
+aside{width:230px;background:#2b2750;color:white;padding:24px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+aside h2{margin:0 0 18px;font-size:20px}
+aside a{color:#d7d4ff;text-decoration:none;padding:11px 14px;border-radius:8px;cursor:pointer;font-size:15px}
+aside a.active,aside a:hover{background:#6c63ff;color:white}
+aside a.back{margin-top:auto;background:white;color:#2b2750;text-align:center;font-weight:bold}
+main{flex:1;padding:28px;min-width:0}
+h1{margin:0 0 22px;font-size:24px}
+.view{display:none}.view.show{display:block}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.card,.panel{background:white;border-radius:14px;padding:22px;box-shadow:0 5px 18px #2221}
+.card h3{margin:0 0 12px;font-size:14px;color:#62657a}
+.amount{font-size:24px;font-weight:bold;color:#6258e8}
+.panel h2{margin:0 0 16px;font-size:19px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:13px;margin-bottom:6px;color:#555970}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d9dbea;border-radius:8px;font-size:14px;font-family:inherit}
+button{border:0;border-radius:8px;background:#6258e8;color:white;padding:11px 16px;font-weight:600;cursor:pointer}
+button.gray{background:#e9e9f3;color:#444}
+button.edit{background:#eeecff;color:#6258e8;padding:7px 10px}
+button.del{background:#fff0f2;color:#d33;padding:7px 10px}
+.error{color:#d33;font-size:13px;min-height:18px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #eee;white-space:nowrap}
+th{color:#62657a;font-size:13px}
+.income{color:#15966a;font-weight:bold}.expense{color:#df4c61;font-weight:bold}
+.empty{text-align:center;padding:20px;color:#8b8ea0}
+.bar{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap}.bar input{flex:1;min-width:180px}
+@media(max-width:800px){
+body{flex-direction:column}
+aside{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;padding:14px}
+aside h2{width:100%;margin:0 0 8px}aside a.back{margin-top:0}
+.cards{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}main{padding:16px}}
+</style></head>
+<body>
+<aside>
+<h2>⚙️ Yönetim Paneli</h2>
+<a data-view="dashboard" class="active">📊 Dashboard</a>
+<a data-view="records">📋 Kayıtlar</a>
+<a data-view="formView" id="navForm">➕ Yeni Kayıt</a>
+<a class="back" href="index.html">← Ana Siteye Dön</a>
+</aside>
+<main>
+
+<section id="dashboard" class="view show">
+<h1>Dashboard</h1>
+<div class="cards">
+<div class="card"><h3>Toplam Kayıt</h3><div class="amount" id="stCount">0</div></div>
+<div class="card"><h3>Toplam Gelir</h3><div class="amount" id="stIncome">0 TL</div></div>
+<div class="card"><h3>Toplam Gider</h3><div class="amount" id="stExpense">0 TL</div></div>
+<div class="card"><h3>Kalan Bütçe</h3><div class="amount" id="stBalance">0 TL</div></div>
+</div>
+<div class="panel"><h2>Son Eklenen Kayıtlar</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Tür</th><th>Açıklama</th><th>Kategori</th><th>Tarih</th><th>Tutar</th></tr></thead><tbody id="lastBody"></tbody></table></div>
+<div class="empty" id="lastEmpty">Henüz kayıt yok.</div></div>
+</section>
+
+<section id="records" class="view">
+<h1>Kayıtlar</h1>
+<div class="panel">
+<div class="bar"><input id="search" placeholder="ID, açıklama, kategori veya not ara..."><button id="newBtn">+ Yeni Kayıt</button></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Tür</th><th>Açıklama</th><th>Kategori</th><th>Tarih</th><th>Tutar</th><th>Not</th><th>İşlemler</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+<div class="empty" id="tableEmpty">Kayıt bulunamadı.</div></div>
+</section>
+
+<section id="formView" class="view">
+<h1 id="formTitle">Yeni Kayıt Ekle</h1>
+<div class="panel"><form id="form" novalidate>
+<div><label for="fType">İşlem Türü *</label><select id="fType"><option value="income">Gelir</option><option value="expense">Gider</option></select></div>
+<div><label for="fDesc">Açıklama *</label><input id="fDesc" placeholder="Örn: Yemek"></div>
+<div><label for="fAmount">Tutar (TL) *</label><input id="fAmount" type="number" min="0.01" step="0.01" placeholder="Örn: 150"></div>
+<div><label for="fCategory">Kategori *</label><select id="fCategory"></select></div>
+<div><label for="fDate">Tarih *</label><input id="fDate" type="date"></div>
+<div class="full"><label for="fNote">Not (isteğe bağlı)</label><textarea id="fNote" rows="2"></textarea></div>
+<div class="full error" id="formError"></div>
+<div class="full"><button type="submit" id="saveBtn">Kaydet</button> <button type="button" class="gray" id="cancelBtn" style="display:none">Vazgeç</button></div>
+</form></div>
+</section>
+
+</main>
+<script>
+const KEY='harcligimIslemler';
+const CATS=['Yemek','Ulaşım','Eğitim','Eğlence','Alışveriş','Burs / Harçlık','Diğer'];
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(n);
+let data=[],editId=null;
+
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function load(){
+  let raw;try{raw=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){raw=[]}
+  if(!Array.isArray(raw))raw=[];
+  let max=raw.reduce((m,x)=>Math.max(m,Number(x.id)||0),0);
+  data=raw.map(x=>({id:Number(x.id)||++max,type:x.type==='income'?'income':'expense',desc:String(x.desc||''),amount:Number(x.amount)||0,category:x.category||'Diğer',date:x.date||today(),note:x.note||''}));
+  if(JSON.stringify(data)!==JSON.stringify(raw))save();
+}
+function nextId(){return data.reduce((m,x)=>Math.max(m,x.id),0)+1}
+function cell(tr,text,cls){const td=document.createElement('td');td.textContent=text;if(cls)td.className=cls;tr.appendChild(td);return td}
+function sign(x){return (x.type==='income'?'+':'−')+fmt(x.amount)}
+
+function show(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id===name));
+  document.querySelectorAll('aside a[data-view]').forEach(a=>a.classList.toggle('active',a.dataset.view===name));
+}
+function drawDashboard(){
+  let inc=0,exp=0;data.forEach(x=>x.type==='income'?inc+=x.amount:exp+=x.amount);
+  $('stCount').textContent=data.length;$('stIncome').textContent=fmt(inc);$('stExpense').textContent=fmt(exp);$('stBalance').textContent=fmt(inc-exp);
+  const body=$('lastBody');body.innerHTML='';
+  data.slice().sort((a,b)=>b.id-a.id).slice(0,5).forEach(x=>{
+    const tr=document.createElement('tr');
+    cell(tr,'#'+x.id);cell(tr,x.type==='income'?'Gelir':'Gider');cell(tr,x.desc);cell(tr,x.category);cell(tr,x.date);cell(tr,sign(x),x.type);
+    body.appendChild(tr);
+  });
+  $('lastEmpty').style.display=data.length?'none':'block';
+}
+function drawTable(){
+  const q=$('search').value.trim().toLocaleLowerCase('tr');
+  const body=$('tableBody');body.innerHTML='';
+  let shown=0;
+  data.slice().sort((a,b)=>b.id-a.id).forEach(x=>{
+    const hay=(x.id+' '+x.desc+' '+x.category+' '+x.note).toLocaleLowerCase('tr');
+    if(q&&!hay.includes(q))return;
+    shown++;
+    const tr=document.createElement('tr');
+    cell(tr,'#'+x.id);cell(tr,x.type==='income'?'Gelir':'Gider');cell(tr,x.desc);cell(tr,x.category);cell(tr,x.date);cell(tr,sign(x),x.type);cell(tr,x.note||'-');
+    const td=document.createElement('td');
+    const e=document.createElement('button');e.className='edit';e.textContent='Düzenle';e.onclick=()=>startEdit(x.id);
+    const d=document.createElement('button');d.className='del';d.textContent='Sil';d.style.marginLeft='8px';d.onclick=()=>remove(x.id);
+    td.append(e,d);tr.appendChild(td);body.appendChild(tr);
+  });
+  $('tableEmpty').style.display=shown?'none':'block';
+  $('tableEmpty').textContent=data.length?'Aramayla eşleşen kayıt yok.':'Henüz kayıt yok.';
+}
+function drawAll(){drawDashboard();drawTable()}
+
+function resetForm(){
+  editId=null;$('form').reset();$('fDate').value=today();$('formError').textContent='';
+  $('formTitle').textContent='Yeni Kayıt Ekle';$('saveBtn').textContent='Kaydet';$('cancelBtn').style.display='none';$('navForm').textContent='➕ Yeni Kayıt';
+}
+function startEdit(id){
+  const x=data.find(r=>r.id===id);if(!x)return;
+  editId=id;
+  $('fType').value=x.type;$('fDesc').value=x.desc;$('fAmount').value=x.amount;$('fCategory').value=x.category;$('fDate').value=x.date;$('fNote').value=x.note;
+  $('formError').textContent='';$('formTitle').textContent='Kaydı Düzenle (#'+id+')';$('saveBtn').textContent='Güncelle';$('cancelBtn').style.display='inline-block';$('navForm').textContent='✏️ Kayıt Düzenle';
+  show('formView');
+}
+function remove(id){
+  const x=data.find(r=>r.id===id);if(!x)return;
+  if(!confirm('"'+x.desc+'" kaydı silinsin mi? Bu işlem geri alınamaz.'))return;
+  data=data.filter(r=>r.id!==id);save();
+  if(editId===id)resetForm();
+  drawAll();
+}
+
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const rec={type:$('fType').value,desc:$('fDesc').value.trim(),amount:Number($('fAmount').value),category:$('fCategory').value,date:$('fDate').value,note:$('fNote').value.trim()};
+  if(!rec.desc){$('formError').textContent='Açıklama zorunludur.';return}
+  if(!Number.isFinite(rec.amount)||rec.amount<=0){$('formError').textContent='Tutar sıfırdan büyük olmalıdır.';return}
+  if(!rec.category){$('formError').textContent='Kategori seçiniz.';return}
+  if(!rec.date){$('formError').textContent='Tarih zorunludur.';return}
+  if(editId!==null){const x=data.find(r=>r.id===editId);Object.assign(x,rec)}
+  else data.push(Object.assign({id:nextId()},rec));
+  save();resetForm();drawAll();show('records');
+});
+$('cancelBtn').onclick=()=>{resetForm();show('records')};
+$('newBtn').onclick=()=>{resetForm();show('formView')};
+$('search').addEventListener('input',drawTable);
+document.querySelectorAll('aside a[data-view]').forEach(a=>a.onclick=()=>{if(a.dataset.view==='formView'&&editId===null)resetForm();show(a.dataset.view)});
+window.addEventListener('storage',()=>{load();drawAll()});
+
+CATS.forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;$('fCategory').appendChild(o)});
+load();resetForm();drawAll();
+</script>
+</body></html>
